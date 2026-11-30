@@ -148,9 +148,14 @@ public abstract class LayoutScreen extends Screen {
 
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor GuiGraphicsExtractor, int i, int j, float f) {
-        renderBackgroundLayer(GuiGraphicsExtractor, i, j, f);
-        super.extractRenderState(GuiGraphicsExtractor, i, j, f);
+    public void extractRenderState(GuiGraphicsExtractor GuiGraphicsExtractor) {
+        renderBackgroundLayer(
+                GuiGraphicsExtractor,
+                GuiGraphicsExtractor.mouseX(),
+                GuiGraphicsExtractor.mouseY(),
+                GuiGraphicsExtractor.deltaTracker().getRealtimeDeltaTicks()
+        );
+        super.extractRenderState(GuiGraphicsExtractor);
 
 //        GuiGraphicsExtractor.drawString(font, "HelloHello", 10, 10, ColorHelper.WHITE);
 //        GuiGraphicsExtractor.drawManaged(() -> {

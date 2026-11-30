@@ -103,7 +103,7 @@ public class Panel implements ComponentWithBounds, RelativeContainerEventHandler
     }
 
     @Override
-    public NarrationPriority narrationPriority() {
+    public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
         return NarrationPriority.NONE;
     }
 
@@ -113,7 +113,10 @@ public class Panel implements ComponentWithBounds, RelativeContainerEventHandler
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor GuiGraphicsExtractor, int mouseX, int mouseY, float deltaTicks) {
+    public void extractRenderState(GuiGraphicsExtractor GuiGraphicsExtractor) {
+        final int mouseX = GuiGraphicsExtractor.mouseX();
+        final int mouseY = GuiGraphicsExtractor.mouseY();
+        final float deltaTicks = GuiGraphicsExtractor.deltaTracker().getRealtimeDeltaTicks();
         if (child != null) {
             GuiGraphicsExtractor.pose().pushMatrix();
 

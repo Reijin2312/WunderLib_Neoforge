@@ -111,7 +111,7 @@ artifacts {
     archives javadocJar
 }
 
-def modrinthModsDir = file(findProperty("modrinth_mods_dir") ?: "C:/Users/Redmi/AppData/Roaming/ModrinthApp/profiles/Fabric 26.3/mods")
+def modrinthModsDir = file(findProperty("modrinth_mods_dir") ?: "C:/Users/Redmi/AppData/Roaming/ModrinthApp/profiles/Fabric 26.4/mods")
 
 tasks.register("copyModrinthJars", Copy) {
     dependsOn(tasks.named("jar"))

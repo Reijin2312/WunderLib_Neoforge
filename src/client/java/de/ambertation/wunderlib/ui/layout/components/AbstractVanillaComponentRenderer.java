@@ -29,7 +29,7 @@ public class AbstractVanillaComponentRenderer<C extends AbstractWidget, V extend
                 if (!linkedComponent.enabled) {
                     linkedComponent.vanillaComponent.setAlpha(linkedComponent.alpha / 2);
                 }
-                linkedComponent.vanillaComponent.extractRenderState(GuiGraphicsExtractor, mouseX, mouseY, deltaTicks);
+                linkedComponent.vanillaComponent.extractRenderState(GuiGraphicsExtractor);
                 if (!linkedComponent.enabled) {
                     linkedComponent.vanillaComponent.setAlpha(linkedComponent.alpha);
                 }
