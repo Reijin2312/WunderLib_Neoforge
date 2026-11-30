@@ -56,7 +56,7 @@ public class DropDown<T> extends Button {
     }
 
     private void playDownSound(SoundManager soundManager) {
-        soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     private record ValueItem<T>(

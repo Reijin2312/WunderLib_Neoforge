@@ -16,7 +16,8 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.IndexType;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -157,23 +158,23 @@ public class ItemHelper {
             poseStack.translate(size / 2.0F, size / 2.0F, 0.0F);
             poseStack.scale(size, -size, size);
 
-            RenderSystem.enableScissorForRenderTypeDraws(0, framebuffer.height - (int) size, (int) size, (int) size);
             SubmitNodeStorage submitNodeStorage = new SubmitNodeStorage();
             renderState.submit(poseStack, submitNodeStorage, 15728880, OverlayTexture.NO_OVERLAY, 0);
             try (
                     var frame = minecraft.gameRenderer.featureRenderDispatcher().prepareFrame(submitNodeStorage);
                     RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
                             () -> "WunderLib item",
+                            RenderPassLayouts.COLOR_DEPTH,
                             framebuffer.getColorTextureView(),
                             java.util.Optional.empty(),
                             framebuffer.getDepthTextureView(),
                             java.util.OptionalDouble.empty()
                     )
             ) {
+                renderPass.enableScissor(0, framebuffer.height - (int) size, (int) size, (int) size);
                 RenderSystem.bindDefaultUniforms(renderPass);
                 net.minecraft.client.renderer.feature.FeatureRenderDispatcher.renderAllFeatures(renderPass, frame);
             }
-            RenderSystem.disableScissorForRenderTypeDraws();
             poseStack.popPose();
 
             renderItemDecorationsToTarget(stack, text, scale, framebuffer);
@@ -331,7 +332,7 @@ public class ItemHelper {
     }
 
     private static void drawGuiElement(RenderTarget framebuffer, GuiElementRenderState element, GpuBufferSlice dynamicTransforms) {
-        RenderPipeline pipeline = element.pipeline();
+        RenderPipeline pipeline = element.pipeline().pipeline();
         TextureSetup textureSetup = element.textureSetup();
 
         ByteBufferBuilder byteBufferBuilder = new ByteBufferBuilder(256);
@@ -347,14 +348,12 @@ public class ItemHelper {
                 .createCommandEncoder()
                 .createRenderPass(
                         () -> "WunderLib GUI element",
-                        framebuffer.getColorTextureView(),
-                        java.util.Optional.empty(),
-                        framebuffer.getDepthTextureView(),
-                        java.util.OptionalDouble.empty()
+                        RenderPassLayouts.COLOR_ONLY,
+                        framebuffer.getColorTextureView()
                 )) {
             RenderSystem.bindDefaultUniforms(renderPass);
             renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-            renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, renderPass.activeSubpass()));
 
             if (textureSetup.texure0() != null) {
                 renderPass.setUniform("Sampler0", textureSetup.texure0(), textureSetup.sampler0());
