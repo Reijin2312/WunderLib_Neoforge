@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="MIT"
-issueTrackerURL="https://github.com/quiqueck/WunderLib/issues"
+issueTrackerURL="https://github.com/Reijin2312/WunderLib-New-Dawn/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -9,7 +9,7 @@ version="${version}"
 displayName="WunderLib"
 description="A UI, Math and Networking Library"
 authors="Quiqueck, Raijin2312"
-displayURL="https://github.com/quiqueck/WunderLib"
+displayURL="https://modrinth.com/mod/wunderlib-neoforge"
 logoFile="assets/wunderlib/icon.png"
 
 [[dependencies.${mod_id}]]
